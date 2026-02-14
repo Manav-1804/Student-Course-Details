@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SkillSphere</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>SkillSphere – Smart Learning Platform</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/courses/">Courses</a>
+
+        {% if user.is_authenticated %}
+            <a href="/profile/">Profile</a>
+            <a href="/enrollments/">My Enrollments</a>
+            <a href="/logout/">Logout</a>
+        {% else %}
+            <a href="/login/">Login</a>
+            <a href="/signup/">Signup</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+</body>
+</html>

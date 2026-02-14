@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ course.title }}</h2>
+
+<p><b>Instructor:</b> {{ course.instructor }}</p>
+<p><b>Category:</b> {{ course.category }}</p>
+<p><b>Duration:</b> {{ course.duration }} hrs</p>
+<p><b>Fee:</b> ₹{{ course.fee }}</p>
+
+<h3>Syllabus</h3>
+<p>{{ course.syllabus }}</p>
+
+
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Enroll Now</button>
+</form>
+{% endblock %}
